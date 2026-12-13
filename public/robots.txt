@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thesaeid.github.io/saeid-heidari-portfolio/sitemap.xml
+Sitemap: https://thesaeid.github.io/sitemap.xml
