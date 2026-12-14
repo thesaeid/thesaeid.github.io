@@ -4,14 +4,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="YOLOv8 Bottle-waste Detection | Saeid Heidari"
-  description="Undergraduate research project on plastic-bottle detection with YOLOv8 and PyTorch."
+  description="Thesis-based case study of a YOLOv8 nano plastic-bottle detection project."
 >
   <div class="container page-intro">
     <p class="eyebrow">Undergraduate research · Computer vision</p>
     <h1>Bottle-waste detection with YOLOv8</h1>
     <p>
-      An undergraduate research project exploring computer vision for
-      automated plastic-waste sorting.
+      An undergraduate thesis exploring computer vision for plastic-bottle
+      detection in waste-sorting footage.
     </p>
   </div>
 
@@ -19,8 +19,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <h2>Research context</h2>
     <p>
       The thesis, <em>Design and Analysis of a Bottle Waste Detection System
-      Using the YOLOv8 Object Detection Network</em>, explored whether
-      plastic-bottle detection could support automated waste-sorting systems.
+      Using the YOLOv8 Object Detection Network</em>, investigated whether
+      automated bottle detection could support waste sorting and recycling
+      while reducing direct human handling.
     </p>
     <p>
       <strong>Role:</strong> B.Sc. Student Researcher · Shahid Rajaee Teacher
@@ -28,43 +29,75 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <strong>Supervisor:</strong> Dr. Alireza Bosaghzadeh
     </p>
 
-    <h2>Method and individual contribution</h2>
+    <h2>Data collection and annotation</h2>
+    <p>
+      Video footage collected at Shahid Rajaee Teacher Training University was
+      used to assemble a custom dataset of 7,289 images. A Python utility using
+      OpenCV sampled every tenth frame. The images were annotated in Roboflow
+      with three labels: bottle, suspicious, and waste. The thesis explains
+      that the labels distinguish bottles from bottle-like containers, such as
+      oil or yogurt vessels, and other waste, such as plastic and cans.
+    </p>
+    <p>
+      The documented augmentations include rotations of up to 15 degrees in
+      either direction, horizontal and vertical flips, noise on up to 2% of
+      pixels, brightness changes of up to 20% in either direction, and
+      saturation changes of up to 30% in either direction.
+    </p>
+
+    <h2>Model and experimental method</h2>
     <ul>
       <li>
-        Designed and implemented a plastic-bottle detection pipeline using
-        YOLOv8 and PyTorch.
+        Implemented a detection pipeline with the YOLOv8 nano model
+        (<code>yolov8n.pt</code>) using Ultralytics.
       </li>
       <li>
-        Developed a Python utility to extract frames from video and assembled a
-        custom image dataset.
+        Trained a baseline run for 60 epochs and compared it with a second
+        70-epoch run.
       </li>
-      <li>Annotated the images with Roboflow for training and evaluation.</li>
       <li>
-        Investigated hyperparameter tuning and detection behavior under
-        different lighting conditions.
+        Tested the trained model on video and reviewed test images to locate
+        and analyze classification errors.
       </li>
     </ul>
 
-    <h2>Evaluation and results</h2>
+    <h2>Findings and limitations</h2>
     <p>
-      The CV says the project examined mean Average Precision (mAP) and
-      inference speed. It does not provide metric values, experimental
-      configuration, or comparisons, so no numerical result or performance
-      conclusion is reported here.
+      The thesis reports false positives and confusion between the bottle,
+      suspicious, and waste labels. Its qualitative review highlights bottles
+      partly outside the frame, crushed bottles, and intact bottles classified
+      as suspicious. It also notes that oil containers were sometimes labeled
+      as bottles in the dataset.
+    </p>
+    <p>
+      In the reviewed frames, moderate brightness changes sometimes helped, but
+      stronger changes could cause errors; increased saturation sometimes made
+      bottle shape easier to distinguish. The thesis also observes better
+      detection for centered, close-up objects and for the more common
+      horizontal conveyor views. These are qualitative observations, not
+      general performance guarantees.
+    </p>
+    <p>
+      The thesis compares 60- and 70-epoch runs and includes an outcome table,
+      but the stated test-set size does not reconcile clearly with the table's
+      category counts. Its narrative and Roboflow screenshot also disagree on
+      the train/validation/test split. The CV mentions examining mAP and
+      inference speed, but the thesis provides no numerical values for either.
+      To avoid unsupported conclusions, this case study reports no split
+      percentages, derived accuracy, or mAP/inference-speed results.
     </p>
 
-    <h2>Evidence boundaries</h2>
-    <p class="notice">
-      The thesis, report, source code, dataset, and experiment records were not
-      available for this case study. Dataset size and source, train/validation
-      splits, model configuration, hardware, and detailed limitations therefore
-      remain undocumented here. There is no confirmed public working demo, and
-      none is claimed.
-    </p>
+    <h2>Thesis-proposed future work</h2>
     <p>
-      This page describes only the research activities listed in the CV. It
-      does not claim production deployment or propose future work not documented
-      in the available evidence.
+      The thesis recommends collecting a larger and more varied dataset,
+      especially for less-represented conveyor orientations; tuning the
+      brightness-augmentation range; and reducing edge-of-frame errors through
+      framing or tracking. These are recommendations, not features claimed as
+      implemented.
+    </p>
+    <p class="notice">
+      The thesis documents testing on video, but no public runnable demo or
+      production deployment is confirmed.
     </p>
 
     <p><a href={`${import.meta.env.BASE_URL}projects/`}>← Back to projects</a></p>
