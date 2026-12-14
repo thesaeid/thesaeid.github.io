@@ -15,110 +15,185 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </p>
   </div>
 
-  <article class="container prose-page">
-    <h2>Professional and freelance experience</h2>
-
-    <h3>Backend Developer · Moallem Pishro Co.</h3>
-    <p>2023–2024 · Employment</p>
-    <ul>
-      <li>
-        Developed office-automation applications and REST APIs with Django and
-        Django REST Framework.
-      </li>
-      <li>Worked with PostgreSQL and Docker for data management and deployment.</li>
-    </ul>
-
-    <h3>Backend Developer · Freelance</h3>
-    <p>2023–Present · Freelance</p>
-    <ul>
-      <li>
-        Designed and implemented client-specific REST APIs using Django REST
-        Framework.
-      </li>
-      <li>
-        Deployed applications on Linux servers, including application
-        configuration, Nginx, and SSL/TLS setup.
-      </li>
-    </ul>
-
-    <h3>Backend Developer · Kurdish Language School</h3>
-    <p>February–November 2026 · Project work</p>
-    <ul>
-      <li>
-        Implemented backend services for a learning management system, covering
-        course management, learner enrollment, and content delivery.
-      </li>
-      <li>
-        Used Django, Django REST Framework, and PostgreSQL; supported deployment
-        with Docker and Git.
-      </li>
-    </ul>
-
-    <h3>Backend Developer · International Kurdish Studies Publication</h3>
-    <p>September–November 2026 · Project work</p>
-    <ul>
-      <li>
-        Developed a publication website backend using Django, Django REST
-        Framework, and PostgreSQL.
-      </li>
-      <li>
-        Customized the content-management interface with Django Unfold and
-        managed deployment using Docker, Nginx, and GitHub.
-      </li>
-    </ul>
-
-    <h2>Volunteer experience</h2>
-
-    <h3>Founder &amp; Educational Content Strategist · Mirza Academy</h3>
-    <p>2022–Present · Kurdish online learning initiative</p>
-    <ul>
-      <li>
-        Founded an online learning initiative focused on technical and academic
-        topics for Kurdish-speaking learners.
-      </li>
-      <li>
-        Develop educational materials and coordinate scripting, video editing,
-        publishing, and audience engagement.
-      </li>
-    </ul>
-
-    <h3>Backend Developer · Vejin Music Platform</h3>
-    <p>March 2025–Present · Volunteer, Vejin Art &amp; Cultural Center</p>
-    <ul>
-      <li>
-        Contribute backend functionality to a non-profit Kurdish music platform
-        and music encyclopedia.
-      </li>
-      <li>
-        Use Django, Django REST Framework, PostgreSQL, and Docker to support
-        documentation and discovery of Kurdish musical heritage.
-      </li>
-    </ul>
-
-    <h2>Teaching and mentoring</h2>
-
-    <h3>Computer Instructor · Technical &amp; Vocational Schools</h3>
-    <p>September 2024–Present</p>
+  <div class="container prose-page">
     <p>
-      Teach computer-related subjects through structured lessons, practical
-      exercises, and applied problem-solving.
+      Employment, freelance, project-based, volunteer, and teaching experience
+      are grouped separately below.
     </p>
 
-    <h3>Python Programming Instructor · Allameh Helli High School (NODET)</h3>
-    <p>September 2023–June 2024</p>
-    <p>
-      Taught Python fundamentals through programming exercises and introductory
-      projects, emphasizing logical reasoning and readable code.
-    </p>
+    <section class="experience-group" aria-labelledby="employment-heading">
+      <h2 id="employment-heading">Employment</h2>
+      <article class="experience-entry">
+        <h3>Backend Developer</h3>
+        <p class="experience-meta">Moallem Pishro Co. · 2023–2024</p>
+        <ul>
+          <li>
+            Developed office-automation applications and REST APIs with Django
+            and Django REST Framework.
+          </li>
+          <li>
+            Worked with PostgreSQL and Docker for data management and
+            deployment.
+          </li>
+        </ul>
+      </article>
+    </section>
 
-    <h3>
-      Undergraduate Teaching Assistant · Computer Networks, Shahid Rajaee
-      Teacher Training University
-    </h3>
-    <p>First semester, 2022–2023</p>
-    <p>
-      Supported undergraduate learning and assisted with coursework review and
-      assignment assessment for 51 students.
-    </p>
-  </article>
+    <section class="experience-group" aria-labelledby="freelance-heading">
+      <h2 id="freelance-heading">Freelance work</h2>
+      <article class="experience-entry">
+        <h3>Backend Developer</h3>
+        <p class="experience-meta">Freelance projects · 2023–Present</p>
+        <ul>
+          <li>
+            Designed and implemented client-specific REST APIs using Django
+            REST Framework.
+          </li>
+          <li>
+            Deployed applications on Linux servers, including application
+            configuration, Nginx, and SSL/TLS setup.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="experience-group" aria-labelledby="project-work-heading">
+      <h2 id="project-work-heading">Project-based work</h2>
+      <article class="experience-entry">
+        <h3>
+          <a href={`${import.meta.env.BASE_URL}projects/kurdish-language-school/`}>
+            Backend Developer · Kurdish Language School
+          </a>
+        </h3>
+        <p class="experience-meta">February–November 2026</p>
+        <ul>
+          <li>
+            Implemented backend services for a learning management system,
+            covering course management, learner enrollment, and content
+            delivery.
+          </li>
+          <li>
+            Used Django, Django REST Framework, and PostgreSQL; supported
+            deployment with Docker and Git.
+          </li>
+        </ul>
+      </article>
+
+      <article class="experience-entry">
+        <h3>
+          <a href={`${import.meta.env.BASE_URL}projects/international-kurdish-studies/`}>
+            Backend Developer · International Kurdish Studies Publication
+          </a>
+        </h3>
+        <p class="experience-meta">September–November 2026</p>
+        <ul>
+          <li>
+            Developed a publication website backend using Django, Django REST
+            Framework, and PostgreSQL.
+          </li>
+          <li>
+            Customized the content-management interface with Django Unfold and
+            managed deployment using Docker, Nginx, and GitHub.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="experience-group" aria-labelledby="volunteer-heading">
+      <h2 id="volunteer-heading">Volunteer experience</h2>
+      <article class="experience-entry">
+        <h3>Founder &amp; Educational Content Strategist</h3>
+        <p class="experience-meta">Mirza Academy · 2022–Present</p>
+        <ul>
+          <li>
+            Founded an online learning initiative focused on technical and
+            academic topics for Kurdish-speaking learners.
+          </li>
+          <li>
+            Develop educational materials and coordinate scripting, video
+            editing, publishing, and audience engagement.
+          </li>
+        </ul>
+      </article>
+
+      <article class="experience-entry">
+        <h3>Backend Developer · Vejin Music Platform</h3>
+        <p class="experience-meta">
+          Vejin Art &amp; Cultural Center · Volunteer · March 2025–Present
+        </p>
+        <ul>
+          <li>
+            Contribute backend functionality to a non-profit Kurdish music
+            platform and music encyclopedia.
+          </li>
+          <li>
+            Use Django, Django REST Framework, PostgreSQL, and Docker to support
+            documentation and discovery of Kurdish musical heritage.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="experience-group" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading">Teaching and mentoring</h2>
+      <article class="experience-entry">
+        <h3>Computer Instructor</h3>
+        <p class="experience-meta">
+          Technical &amp; Vocational Schools · September 2024–Present
+        </p>
+        <p>
+          Teach computer-related subjects through structured lessons,
+          practical exercises, and applied problem-solving.
+        </p>
+      </article>
+
+      <article class="experience-entry">
+        <h3>Python Programming Instructor</h3>
+        <p class="experience-meta">
+          Allameh Helli High School (NODET) · September 2023–June 2024
+        </p>
+        <p>
+          Taught Python fundamentals through programming exercises and
+          introductory projects, emphasizing logical reasoning and readable
+          code.
+        </p>
+      </article>
+
+      <article class="experience-entry">
+        <h3>Undergraduate Teaching Assistant · Computer Networks</h3>
+        <p class="experience-meta">
+          Shahid Rajaee Teacher Training University · First semester, 2022–2023
+        </p>
+        <p>
+          Supported undergraduate learning and assisted with coursework review
+          and assignment assessment for 51 students.
+        </p>
+      </article>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .experience-group + .experience-group {
+    margin-top: var(--space-5);
+  }
+
+  .experience-entry {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .experience-entry + .experience-entry {
+    margin-top: var(--space-3);
+  }
+
+  .experience-entry h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .experience-meta {
+    margin-bottom: var(--space-2);
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+</style>

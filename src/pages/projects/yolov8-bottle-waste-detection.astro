@@ -18,18 +18,33 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <article class="container prose-page">
     <h2>Research context</h2>
     <p>
-      The thesis, <em>Design and Analysis of a Bottle Waste Detection System
-      Using the YOLOv8 Object Detection Network</em>, investigated whether
-      automated bottle detection could support waste sorting and recycling
-      while reducing direct human handling.
+      The thesis, <em>Designing and Analyzing a System for Bottle Waste
+      Detection Using YOLO Version 8 Network Object Detection</em>, investigated
+      whether automated bottle detection could support waste sorting and
+      recycling while reducing direct human handling.
     </p>
     <p>
-      <strong>Role:</strong> B.Sc. Student Researcher · Shahid Rajaee Teacher
-      Training University · February–December 2023<br />
+      <strong>Role:</strong> Co-author and B.Sc. Student Researcher · Shahid
+      Rajaee Teacher Training University · February–December 2023<br />
       <strong>Supervisor:</strong> Dr. Alireza Bosaghzadeh
     </p>
+    <p>
+      <strong>Thesis authors:</strong> Seyed Saeid Heidari and Hanieh Gorgani<br />
+      <strong>Thesis submission:</strong> Winter 2024
+    </p>
 
-    <h2>Data collection and annotation</h2>
+    <h2>Thesis abstract summary</h2>
+    <p>
+      Motivated by waste management and recycling, the thesis explores using
+      YOLOv8 to detect plastic bottles in waste-sorting footage. It describes
+      building image data from recorded video, training and testing a detector,
+      and reviewing detection errors to identify possible improvements. The
+      work investigates a potential aid to sorting; it does not establish a
+      deployed operational system or a verified performance level.
+    </p>
+
+    <h2>Methodology</h2>
+    <h3>Data collection and annotation</h3>
     <p>
       Video footage collected at Shahid Rajaee Teacher Training University was
       used to assemble a custom dataset of 7,289 images. A Python utility using
@@ -39,13 +54,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       oil or yogurt vessels, and other waste, such as plastic and cans.
     </p>
     <p>
+      <strong>Roboflow dataset:</strong>
+      <a
+        href="https://universe.roboflow.com/bottleframes/frames-ay7df"
+        target="_blank"
+        rel="noopener noreferrer"
+      >frames-ay7df</a>
+      (author-provided URL; access could not be independently verified).
+    </p>
+    <p>
       The documented augmentations include rotations of up to 15 degrees in
       either direction, horizontal and vertical flips, noise on up to 2% of
       pixels, brightness changes of up to 20% in either direction, and
       saturation changes of up to 30% in either direction.
     </p>
 
-    <h2>Model and experimental method</h2>
+    <h3>Model and experimental procedure</h3>
     <ul>
       <li>
         Implemented a detection pipeline with the YOLOv8 nano model
@@ -60,6 +84,60 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         and analyze classification errors.
       </li>
     </ul>
+
+    <h2>Selected experiment figures</h2>
+    <p class="notice">
+      These figures are crops from the co-authored thesis and show recorded
+      experiment outputs, not a live demo. The confidence labels visible in
+      the images are individual model predictions, not aggregate evaluation
+      metrics. Select an image to open its full-size version.
+    </p>
+
+    <figure class="project-preview">
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/yolo-detection-examples.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size YOLOv8 detection examples from the thesis in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/yolo-detection-examples.png`}
+          alt="Four thesis experiment frames with YOLOv8 boxes labeling objects as bottle, suspicious, or waste"
+          width="756"
+          height="758"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>
+        Selected test-frame detections from the thesis, including examples of
+        confusion between the bottle, suspicious, and waste labels.
+      </figcaption>
+    </figure>
+
+    <figure class="project-preview">
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/yolo-lighting-examples.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size YOLOv8 lighting test examples from the thesis in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/yolo-lighting-examples.png`}
+          alt="Two thesis experiment frames showing YOLOv8 bottle detections in differing lighting conditions"
+          width="715"
+          height="336"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>
+        Test frames discussed in the thesis in relation to lighting and
+        partially visible objects.
+      </figcaption>
+    </figure>
 
     <h2>Findings and limitations</h2>
     <p>
