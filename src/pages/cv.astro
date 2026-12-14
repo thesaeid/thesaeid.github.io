@@ -4,31 +4,35 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="CV | Saeid Heidari"
-  description="Curriculum vitae for Saeid Heidari."
+  description="Download the current curriculum vitae of Saeid Heidari."
 >
   <div class="container page-intro">
     <p class="eyebrow">Curriculum vitae</p>
     <h1>CV</h1>
-    <p>A concise record of education, experience, projects, and credentials.</p>
+    <p>
+      A two-page overview of education, research, engineering experience,
+      teaching, and selected credentials.
+    </p>
   </div>
 
   <article class="container prose-page">
-    <h2>Professional information</h2>
+    <h2>Download</h2>
     <p>
-      Software engineering, public project work, and research interests are
-      available across this portfolio.
+      The current CV was last updated December 13, 2026. It is provided as a
+      PDF.
+    </p>
+    <p>
+      <a href={`${import.meta.env.BASE_URL}SaeidHeidari-cv.pdf`} download type="application/pdf">
+        Download CV (PDF)
+      </a>
     </p>
 
+    <h2>Explore the portfolio</h2>
     <p>
       <a href={`${import.meta.env.BASE_URL}experience/`}>Experience</a>,
       <a href={`${import.meta.env.BASE_URL}education/`}>Education</a>, and
       <a href={`${import.meta.env.BASE_URL}projects/`}>Projects</a>
-      provide the currently verifiable information.
-    </p>
-
-    <p class="notice">
-      A downloadable CV is not available yet because the verified PDF or CV
-      document has not been provided.
+      provide additional context.
     </p>
   </article>
 </BaseLayout>

@@ -4,31 +4,53 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="International Kurdish Studies | Saeid Heidari"
-  description="Case study for the International Kurdish Studies publication website."
+  description="Backend case study for the International Kurdish Studies publication website."
 >
   <div class="container page-intro">
-    <p class="eyebrow">Publication website</p>
+    <p class="eyebrow">Publication website · Backend development</p>
     <h1>International Kurdish Studies</h1>
-    <p>A featured website project for the International Kurdish Studies publication.</p>
+    <p>
+      Backend and content-management work for an online publication website.
+    </p>
   </div>
 
   <article class="container prose-page">
-    <h2>Overview</h2>
+    <h2>Project purpose and current branding</h2>
     <p>
-      International Kurdish Studies is presented here as a publication website
-      project. The publication is publicly accessible through a dedicated
-      website.
+      My CV identifies this work as the International Kurdish Studies
+      Publication website. The linked deployment currently presents the name
+      نشر امید (Omid Publishing) and describes an independent publisher focused
+      on online book publishing and distribution. The branding is planned to
+      change to International Kurdish Studies Publication; the live site may
+      continue to show Omid Publishing until that change is made.
+    </p>
+    <p>
+      <strong>Role:</strong> Backend Developer ·
+      <strong>Dates:</strong> September–November 2026
+    </p>
+
+    <h2>Contribution and implementation</h2>
+    <ul>
+      <li>
+        Developed the publication website backend with Django, Django REST
+        Framework, and PostgreSQL.
+      </li>
+      <li>Customized the content-management interface with Django Unfold.</li>
+      <li>Managed deployment using Docker, Nginx, and GitHub.</li>
+    </ul>
+
+    <h2>Evidence boundaries</h2>
+    <p>
+      The available project material confirms the role, stack, CMS
+      customization, and deployment tools. It does not describe API endpoints,
+      the publication data model, editorial workflows, or operational
+      outcomes, so this case study does not make claims about those details.
     </p>
 
     <p>
-      <a href="https://ikspub.com/" target="_blank" rel="noopener noreferrer">Visit the International Kurdish Studies website</a>
-    </p>
-
-    <h2>Application and contribution</h2>
-    <p class="notice">
-      The live site confirms that a publication website is deployed, but the
-      content model, implementation stack, application architecture, and my
-      individual responsibilities have not been verified for publication here.
+      <a href="https://ikspub.com/" target="_blank" rel="noopener noreferrer">
+        Visit the International Kurdish Studies publication website
+      </a>
     </p>
 
     <p><a href={`${import.meta.env.BASE_URL}projects/`}>← Back to projects</a></p>

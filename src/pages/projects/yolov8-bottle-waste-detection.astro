@@ -4,34 +4,67 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="YOLOv8 Bottle-waste Detection | Saeid Heidari"
-  description="Academic research case study exploring bottle-waste detection using YOLOv8."
+  description="Undergraduate research project on plastic-bottle detection with YOLOv8 and PyTorch."
 >
   <div class="container page-intro">
-    <p class="eyebrow">Academic research case study</p>
+    <p class="eyebrow">Undergraduate research · Computer vision</p>
     <h1>Bottle-waste detection with YOLOv8</h1>
-    <p>Research exploring computer-vision approaches to bottle-waste detection.</p>
+    <p>
+      An undergraduate research project exploring computer vision for
+      automated plastic-waste sorting.
+    </p>
   </div>
 
   <article class="container prose-page">
     <h2>Research context</h2>
     <p>
-      This academic case study explores bottle-waste detection using YOLOv8,
-      within a broader interest in applied artificial intelligence and computer
-      vision.
+      The thesis, <em>Design and Analysis of a Bottle Waste Detection System
+      Using the YOLOv8 Object Detection Network</em>, explored whether
+      plastic-bottle detection could support automated waste-sorting systems.
     </p>
-
-    <h2>Methodology and evidence</h2>
     <p>
-      The public portfolio does not include a confirmed research repository,
-      thesis, report, dataset, or working demonstration for this project.
-      Therefore, this page does not claim a public demo or report unverified
-      performance metrics.
+      <strong>Role:</strong> B.Sc. Student Researcher · Shahid Rajaee Teacher
+      Training University · February–December 2023<br />
+      <strong>Supervisor:</strong> Dr. Alireza Bosaghzadeh
     </p>
 
+    <h2>Method and individual contribution</h2>
+    <ul>
+      <li>
+        Designed and implemented a plastic-bottle detection pipeline using
+        YOLOv8 and PyTorch.
+      </li>
+      <li>
+        Developed a Python utility to extract frames from video and assembled a
+        custom image dataset.
+      </li>
+      <li>Annotated the images with Roboflow for training and evaluation.</li>
+      <li>
+        Investigated hyperparameter tuning and detection behavior under
+        different lighting conditions.
+      </li>
+    </ul>
+
+    <h2>Evaluation and results</h2>
+    <p>
+      The CV says the project examined mean Average Precision (mAP) and
+      inference speed. It does not provide metric values, experimental
+      configuration, or comparisons, so no numerical result or performance
+      conclusion is reported here.
+    </p>
+
+    <h2>Evidence boundaries</h2>
     <p class="notice">
-      Dataset preparation, model configuration, training procedure, evaluation
-      results, limitations, and lessons learned should be added only from the
-      thesis, report, source code, or direct confirmation.
+      The thesis, report, source code, dataset, and experiment records were not
+      available for this case study. Dataset size and source, train/validation
+      splits, model configuration, hardware, and detailed limitations therefore
+      remain undocumented here. There is no confirmed public working demo, and
+      none is claimed.
+    </p>
+    <p>
+      This page describes only the research activities listed in the CV. It
+      does not claim production deployment or propose future work not documented
+      in the available evidence.
     </p>
 
     <p><a href={`${import.meta.env.BASE_URL}projects/`}>← Back to projects</a></p>
