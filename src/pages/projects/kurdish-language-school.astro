@@ -53,41 +53,70 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <h2>Interface previews</h2>
     <p class="notice">
       The previews below show the existing Kurdish Language School frontend
-      populated with clearly fictional local demo content. They are visual
-      references for the site’s implementation and do not represent real
-      instructor profiles, courses, enrollments, reviews, or outcomes.
+      rendered against local demo fixtures. They illustrate the interface
+      only: course and article content, instructor identities, and associated
+      records are fictional and do not represent production data, enrollments,
+      reviews, or outcomes. Select an image to open its full-size version in a
+      new tab.
     </p>
 
     <figure class="project-preview">
-      <img
-        src={`${import.meta.env.BASE_URL}projects/kls-homepage.png`}
-        alt="Kurdish Language School homepage with fictional course, instructor, and article content"
-        width="2880"
-        height="4320"
-        loading="lazy"
-      />
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/kls-homepage.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size Kurdish Language School homepage screenshot in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/kls-homepage.png`}
+          alt="Kurdish Language School homepage with fictional course, instructor, and article content"
+          width="2880"
+          height="4320"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <figcaption>Homepage with populated course, instructor, and article sections.</figcaption>
     </figure>
 
     <figure class="project-preview">
-      <img
-        src={`${import.meta.env.BASE_URL}projects/kls-courses.png`}
-        alt="Kurdish Language School course listing populated with beginner, intermediate, and advanced courses"
-        width="2880"
-        height="2102"
-        loading="lazy"
-      />
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/kls-courses.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size Kurdish Language School course listing screenshot in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/kls-courses.png`}
+          alt="Kurdish Language School course listing populated with beginner, intermediate, and advanced courses"
+          width="2880"
+          height="2102"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <figcaption>Course listing rendered with three fictional course levels.</figcaption>
     </figure>
 
     <figure class="project-preview">
-      <img
-        src={`${import.meta.env.BASE_URL}projects/kls-course-detail.png`}
-        alt="Kurdish Language School beginner course detail with expanded curriculum"
-        width="2880"
-        height="3562"
-        loading="lazy"
-      />
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/kls-course-detail.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size Kurdish Language School course detail screenshot in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/kls-course-detail.png`}
+          alt="Kurdish Language School beginner course detail with expanded curriculum"
+          width="2880"
+          height="3562"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <figcaption>Individual course page with its curriculum and lesson structure.</figcaption>
     </figure>
 

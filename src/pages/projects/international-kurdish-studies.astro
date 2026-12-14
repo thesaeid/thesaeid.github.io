@@ -19,10 +19,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <p>
       My CV identifies this work as the International Kurdish Studies
       Publication website. The linked deployment currently presents the name
-      نشر امید (Omid Publishing) and describes an independent publisher focused
-      on online book publishing and distribution. The branding is planned to
-      change to International Kurdish Studies Publication; the live site may
-      continue to show Omid Publishing until that change is made.
+      نشر امید (Omid Publishing) and describes an independent publisher
+      focused on online book publishing and distribution. This is the same
+      project; its transition to International Kurdish Studies Publication
+      branding is planned, but the live deployment still uses Omid Publishing.
     </p>
     <p>
       <strong>Role:</strong> Backend Developer ·
@@ -50,42 +50,72 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <h2>Interface previews</h2>
     <p class="notice">
       The previews below show the existing International Kurdish Studies
-      frontend populated with clearly fictional local demo content. The live
+      frontend rendered against local demo fixtures. The book titles,
+      publication details, editorial notes, and associated content are
+      fictional and do not represent the live catalog. The current live
       implementation is a publisher and book catalog rather than a
-      journal-article site, so the screenshots show its homepage, books, and
-      editorial notes as implemented.
+      journal-article site, so these screenshots show its homepage, books, and
+      editorial notes as implemented. Select an image to open its full-size
+      version in a new tab.
     </p>
 
     <figure class="project-preview">
-      <img
-        src={`${import.meta.env.BASE_URL}projects/ikspub-homepage.png`}
-        alt="International Kurdish Studies homepage with fictional publisher books and editorial notes"
-        width="2880"
-        height="5442"
-        loading="lazy"
-      />
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/ikspub-homepage.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size International Kurdish Studies homepage screenshot in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/ikspub-homepage.png`}
+          alt="International Kurdish Studies homepage with fictional publisher books and editorial notes"
+          width="2880"
+          height="5442"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <figcaption>Homepage with fictional publisher-book and editorial-note content.</figcaption>
     </figure>
 
     <figure class="project-preview">
-      <img
-        src={`${import.meta.env.BASE_URL}projects/ikspub-publications.png`}
-        alt="International Kurdish Studies book catalog with fictional publications"
-        width="2880"
-        height="2932"
-        loading="lazy"
-      />
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/ikspub-publications.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size International Kurdish Studies books listing screenshot in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/ikspub-publications.png`}
+          alt="International Kurdish Studies book catalog with fictional publications"
+          width="2880"
+          height="2932"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <figcaption>Books listing rendered with six fictional catalog entries.</figcaption>
     </figure>
 
     <figure class="project-preview">
-      <img
-        src={`${import.meta.env.BASE_URL}projects/ikspub-note-detail.png`}
-        alt="International Kurdish Studies editorial note detail page"
-        width="2880"
-        height="2000"
-        loading="lazy"
-      />
+      <a
+        class="project-preview-link"
+        href={`${import.meta.env.BASE_URL}projects/ikspub-note-detail.png`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open full-size International Kurdish Studies editorial note screenshot in a new tab"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}projects/ikspub-note-detail.png`}
+          alt="International Kurdish Studies editorial note detail page"
+          width="2880"
+          height="2000"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <figcaption>Individual editorial-note detail page in the existing implementation.</figcaption>
     </figure>
 
