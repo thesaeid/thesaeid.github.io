@@ -6,7 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   title="Education | Saeid Heidari"
   description="Education, undergraduate research, awards, and credentials of Saeid Heidari."
 >
-  <div class="container page-intro">
+  <div class="container page-intro education-intro">
     <p class="eyebrow">Education</p>
     <h1>Academic background and research interests.</h1>
     <p>
@@ -15,109 +15,276 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </p>
   </div>
 
-  <article class="container prose-page">
-    <h2>Education</h2>
-    <h3>Bachelor of Science in Computer Engineering</h3>
-    <p>
-      Shahid Rajaee Teacher Training University · Tehran, Iran<br />
-      2019–2024
-    </p>
-    <p><strong>GPA:</strong> 16.24/20</p>
+  <div class="container education-page">
+    <section class="academic-summary" aria-labelledby="academic-summary-title">
+      <p class="eyebrow">Academic record</p>
+      <h2 id="academic-summary-title">Computer Engineering foundation.</h2>
+      <dl class="academic-facts">
+        <div>
+          <dt>Degree</dt>
+          <dd>Bachelor of Science in Computer Engineering</dd>
+        </div>
+        <div>
+          <dt>Institution</dt>
+          <dd>Shahid Rajaee Teacher Training University · Tehran, Iran</dd>
+        </div>
+        <div>
+          <dt>Study period</dt>
+          <dd>2019–2024</dd>
+        </div>
+        <div>
+          <dt>GPA</dt>
+          <dd>16.24/20</dd>
+        </div>
+      </dl>
+    </section>
 
-    <h2>Undergraduate thesis</h2>
-    <p>
-      <em>Designing and Analyzing a System for Bottle Waste Detection Using
-      YOLO Version 8 Network Object Detection</em>
-    </p>
-    <p>Supervisor: Dr. Alireza Bosaghzadeh.</p>
-
-    <h2>Research interests</h2>
-    <p>
-      For master's study, I am interested in applied machine learning and
-      computer vision, especially careful evaluation of methods for practical
-      visual-recognition problems. I also have broader interests in natural
-      language processing and applied artificial intelligence.
-    </p>
-
-    <h2>Undergraduate research</h2>
-    <h3>Bottle-waste detection with YOLOv8</h3>
-    <p>
-      B.Sc. student researcher · Shahid Rajaee Teacher Training University ·
-      February–December 2023
-    </p>
-    <ul>
-      <li>
-        Developed a plastic-bottle detection pipeline using YOLOv8 and PyTorch,
-        exploring its potential for automated waste sorting.
-      </li>
-      <li>
-        Built a Python utility to extract video frames, assembled a custom image
-        dataset, and annotated images with Roboflow.
-      </li>
-      <li>
-        Examined performance using mean Average Precision (mAP) and inference
-        speed, and investigated hyperparameter tuning and detection under
-        different lighting conditions.
-      </li>
-    </ul>
-    <p>
-      <a href={`${import.meta.env.BASE_URL}projects/yolov8-bottle-waste-detection/`}>
-        Read the thesis-based case study, including its methodology, findings,
-        and limitations.
-      </a>
-    </p>
-
-    <h2>Awards</h2>
-    <ul>
-      <li>
-        Ranked 324th among 164,278 applicants in the Mathematics and Physics
-        category of the National University Entrance Exam (Konkoor), 2019.
-      </li>
-      <li>
-        Top Student Award, Department of Computer Engineering, 2019–2024, for
-        academic performance, as listed in the CV.
-      </li>
-    </ul>
-
-    <h2>Professional credential</h2>
-    <figure class="credential-figure">
-      <a
-        class="credential-image-link"
-        href={`${import.meta.env.BASE_URL}certificates/google-it-automation-with-python.jpeg`}
-        aria-label="Open the certificate image at full size"
-      >
-        <img
-          src={`${import.meta.env.BASE_URL}certificates/google-it-automation-with-python.jpeg`}
-          alt="Google IT Automation with Python Professional Certificate awarded to S. Saeid Heidari on August 29, 2021"
-          width="1466"
-          height="768"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-      <figcaption>
-        <p>
-          <strong>Google IT Automation with Python Professional Certificate</strong>
-          · Google/Coursera · August 29, 2021
+    <div class="education-grid">
+      <section class="education-panel" aria-labelledby="thesis-title">
+        <p class="eyebrow">Research project</p>
+        <h2 id="thesis-title">Undergraduate thesis</h2>
+        <p class="thesis-title">
+          <em>Designing and Analyzing a System for Bottle Waste Detection Using
+          YOLO Version 8 Network Object Detection</em>
         </p>
-        <a
-          href="https://coursera.org/share/102f7aff4f28a407ba238f5e3663baae"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Verify the certificate on Coursera
+        <p><strong>Supervisor:</strong> Dr. Alireza Bosaghzadeh</p>
+        <a href={`${import.meta.env.BASE_URL}projects/yolov8-bottle-waste-detection/`}>
+          Read the thesis case study <span aria-hidden="true">→</span>
         </a>
-      </figcaption>
-    </figure>
-  </article>
+      </section>
+
+      <section class="education-panel interests-panel" aria-labelledby="research-interests-title">
+        <p class="eyebrow">Research interests</p>
+        <h2 id="research-interests-title">Applied machine learning and computer vision.</h2>
+        <p>
+          For master’s study, I’m interested in careful evaluation of methods
+          for practical visual-recognition problems. I also have broader
+          interests in natural language processing and applied artificial
+          intelligence.
+        </p>
+      </section>
+    </div>
+
+    <section class="research-experience" aria-labelledby="research-experience-title">
+      <div class="research-experience-heading">
+        <div>
+          <p class="eyebrow">Research experience</p>
+          <h2 id="research-experience-title">Bottle-waste detection with YOLOv8</h2>
+        </div>
+        <p class="research-meta">
+          B.Sc. Student Researcher · February–December 2023
+        </p>
+      </div>
+      <p>
+        Shahid Rajaee Teacher Training University · Thesis work exploring
+        computer vision for automated waste sorting.
+      </p>
+      <ul>
+        <li>
+          Developed a plastic-bottle detection pipeline using YOLOv8 and PyTorch.
+        </li>
+        <li>
+          Built a Python utility to extract video frames, assembled a custom
+          image dataset, and annotated images with Roboflow.
+        </li>
+        <li>
+          Examined mAP and inference speed, and investigated hyperparameter
+          tuning and detection under different lighting conditions.
+        </li>
+      </ul>
+      <a href={`${import.meta.env.BASE_URL}projects/yolov8-bottle-waste-detection/`}>
+        Methodology, findings, and limitations <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <div class="recognition-grid">
+      <section class="education-panel awards-panel" aria-labelledby="awards-title">
+        <p class="eyebrow">Academic recognition</p>
+        <h2 id="awards-title">Awards</h2>
+        <ul>
+          <li>
+            Ranked 324th among 164,278 applicants in the Mathematics and Physics
+            category of the National University Entrance Exam (Konkoor), 2019.
+          </li>
+          <li>
+            Top Student Award, Department of Computer Engineering, 2019–2024,
+            for academic performance, as listed in the CV.
+          </li>
+        </ul>
+      </section>
+
+      <section class="credential-panel" aria-labelledby="credential-title">
+        <p class="eyebrow">Professional credential</p>
+        <h2 id="credential-title">Google IT Automation with Python</h2>
+        <figure class="credential-figure">
+          <a
+            class="credential-image-link"
+            href={`${import.meta.env.BASE_URL}certificates/google-it-automation-with-python.jpeg`}
+            aria-label="Open the certificate image at full size"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}certificates/google-it-automation-with-python.jpeg`}
+              alt="Google IT Automation with Python Professional Certificate awarded to S. Saeid Heidari on August 29, 2021"
+              width="1466"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>
+            <p>
+              <strong>Professional Certificate</strong> · Google/Coursera ·
+              August 29, 2021
+            </p>
+            <a
+              href="https://coursera.org/share/102f7aff4f28a407ba238f5e3663baae"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Verify the certificate on Coursera
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
-  .credential-figure {
-    margin: 0 0 var(--space-4);
-    padding: var(--space-2);
+  .education-intro h1 {
+    max-width: 20ch;
+    font-size: clamp(2.75rem, 5.5vw, 4.25rem);
+  }
+
+  .education-page {
+    display: grid;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+  }
+
+  .academic-summary,
+  .education-panel,
+  .research-experience,
+  .credential-panel {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
     border: 1px solid var(--color-border);
     background: var(--color-surface);
+  }
+
+  .academic-summary h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .academic-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .academic-facts div {
+    padding-top: var(--space-1);
+    border-top: 2px solid var(--color-accent);
+  }
+
+  .academic-facts dt {
+    margin-bottom: 0.35rem;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .academic-facts dd {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .education-grid,
+  .recognition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .education-panel h2,
+  .credential-panel h2,
+  .research-experience h2 {
+    margin-bottom: var(--space-2);
+    font-size: 1.6rem;
+  }
+
+  .thesis-title {
+    color: var(--color-muted);
+    font-size: 1.08rem;
+  }
+
+  .education-panel p:last-child,
+  .research-experience > p {
+    color: var(--color-muted);
+  }
+
+  .education-panel a,
+  .research-experience > a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .interests-panel {
+    background: rgb(67 134 108 / 8%);
+  }
+
+  .interests-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  .research-experience {
+    background: rgb(67 134 108 / 8%);
+  }
+
+  .research-experience-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .research-experience-heading .eyebrow {
+    margin-bottom: var(--space-1);
+  }
+
+  .research-experience-heading h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .research-meta {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .research-experience > p {
+    margin-bottom: var(--space-2);
+  }
+
+  .research-experience ul {
+    margin-bottom: var(--space-2);
+  }
+
+  .awards-panel ul {
+    margin-bottom: 0;
+  }
+
+  .credential-panel h2 {
+    font-size: 1.45rem;
+  }
+
+  .credential-figure {
+    margin: 0;
   }
 
   .credential-image-link {
@@ -139,5 +306,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   .credential-figure figcaption p {
     margin-bottom: var(--space-1);
+  }
+
+  @media (max-width: 900px) {
+    .academic-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .research-experience-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .education-grid,
+    .recognition-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .academic-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

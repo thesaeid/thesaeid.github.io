@@ -16,8 +16,8 @@ import SocialIcon from "../components/SocialIcon.astro";
     </p>
   </div>
 
-  <div class="container prose-page">
-    <p>
+  <div class="container experience-page">
+    <p class="experience-lede">
       Employment, freelance, project-based, volunteer, and teaching experience
       are grouped separately below.
     </p>
@@ -207,27 +207,66 @@ import SocialIcon from "../components/SocialIcon.astro";
 </BaseLayout>
 
 <style>
-  .experience-group + .experience-group {
-    margin-top: var(--space-5);
+  .experience-page {
+    padding-block: 0 var(--space-6);
+  }
+
+  .experience-lede {
+    max-width: 62ch;
+    margin-bottom: var(--space-4);
+    color: var(--color-muted);
+    font-size: 1.05rem;
+  }
+
+  .experience-group {
+    position: relative;
+    margin-left: 0.35rem;
+    padding: var(--space-3) 0 var(--space-2) var(--space-3);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .experience-group::before {
+    position: absolute;
+    top: 2.15rem;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--color-background);
+    border-radius: 50%;
+    background: var(--color-accent);
+    content: "";
+  }
+
+  .experience-group h2 {
+    margin-bottom: var(--space-2);
+    font-size: 1.7rem;
   }
 
   .experience-entry {
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
 
   .experience-entry + .experience-entry {
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
   }
 
   .experience-entry h3 {
     margin-bottom: var(--space-1);
+    font-size: 1.25rem;
   }
 
   .experience-meta {
     margin-bottom: var(--space-2);
     color: var(--color-muted);
+    font-size: 0.9rem;
     font-weight: 600;
+  }
+
+  .experience-entry ul:last-child,
+  .experience-entry > p:last-child {
+    margin-bottom: 0;
   }
 
   .mirza-academy-heading {
@@ -253,6 +292,10 @@ import SocialIcon from "../components/SocialIcon.astro";
   }
 
   @media (max-width: 560px) {
+    .experience-group {
+      padding-left: var(--space-2);
+    }
+
     .mirza-academy-heading {
       grid-template-columns: minmax(0, 1fr);
     }
