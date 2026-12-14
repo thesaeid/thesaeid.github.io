@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="About | Saeid Heidari"
-  description="About Saeid Heidari, a software engineer interested in applied artificial intelligence, machine learning, and computer vision."
+  description="About Saeid Heidari, a software engineer and founder of Mirza Academy, a Kurdish educational initiative, with research interests in applied AI."
 >
   <div class="container page-intro">
     <p class="eyebrow">About</p>
@@ -44,6 +44,33 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       strengthened my interest in making technical ideas clear and practical.
     </p>
 
+    <section aria-labelledby="mirza-academy-heading">
+      <h2 id="mirza-academy-heading">Mirza Academy: learning in Kurdish</h2>
+      <p>
+        Mirza Academy is my Kurdish educational initiative, created to share
+        learning content for Kurdish-speaking learners in programming, AI,
+        computer science, and related subjects. As its founder and educational
+        content strategist, I prepare materials and coordinate scripting,
+        video editing, and publishing. This work connects my teaching
+        experience with my interest in making technical learning more
+        accessible in Kurdish.
+      </p>
+      <img
+        class="mirza-academy-mark"
+        src={`${import.meta.env.BASE_URL}brand/mirza-academy-mark.png`}
+        alt="Mirza Academy logo mark"
+        width="152"
+        height="238"
+        loading="lazy"
+        decoding="async"
+      />
+      <p>
+        <a href={`${import.meta.env.BASE_URL}contact/#mirza-academy`}>
+          Find Mirza Academy’s official social channels
+        </a>
+      </p>
+    </section>
+
     <h2>Research direction</h2>
     <p>
       My undergraduate thesis with Hanieh Gorgani explored YOLOv8-based bottle
@@ -65,3 +92,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </p>
   </article>
 </BaseLayout>
+
+<style>
+  .mirza-academy-mark {
+    width: 3.5rem;
+    margin-block: var(--space-2);
+  }
+</style>

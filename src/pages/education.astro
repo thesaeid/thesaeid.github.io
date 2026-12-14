@@ -80,11 +80,64 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </ul>
 
     <h2>Professional credential</h2>
-    <ul>
-      <li>
-        Google IT Automation with Python Professional Certificate,
-        Google/Coursera, 2021.
-      </li>
-    </ul>
+    <figure class="credential-figure">
+      <a
+        class="credential-image-link"
+        href={`${import.meta.env.BASE_URL}certificates/google-it-automation-with-python.jpeg`}
+        aria-label="Open the certificate image at full size"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}certificates/google-it-automation-with-python.jpeg`}
+          alt="Google IT Automation with Python Professional Certificate awarded to S. Saeid Heidari on August 29, 2021"
+          width="1466"
+          height="768"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>
+        <p>
+          <strong>Google IT Automation with Python Professional Certificate</strong>
+          · Google/Coursera · August 29, 2021
+        </p>
+        <a
+          href="https://coursera.org/share/102f7aff4f28a407ba238f5e3663baae"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Verify the certificate on Coursera
+        </a>
+      </figcaption>
+    </figure>
   </article>
 </BaseLayout>
+
+<style>
+  .credential-figure {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .credential-image-link {
+    display: block;
+  }
+
+  .credential-image-link::after {
+    content: none;
+  }
+
+  .credential-figure img {
+    width: 100%;
+    border: 1px solid var(--color-border);
+  }
+
+  .credential-figure figcaption {
+    margin-top: var(--space-2);
+  }
+
+  .credential-figure figcaption p {
+    margin-bottom: var(--space-1);
+  }
+</style>

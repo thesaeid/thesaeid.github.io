@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SocialIcon from "../components/SocialIcon.astro";
 ---
 
 <BaseLayout
@@ -101,9 +102,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <section class="experience-group" aria-labelledby="volunteer-heading">
       <h2 id="volunteer-heading">Volunteer experience</h2>
-      <article class="experience-entry">
-        <h3>Founder &amp; Educational Content Strategist</h3>
-        <p class="experience-meta">Volunteer · Mirza Academy · 2022–Present</p>
+      <article class="experience-entry" id="mirza-academy">
+        <div class="mirza-academy-heading">
+          <img
+            class="mirza-academy-logo"
+            src={`${import.meta.env.BASE_URL}brand/mirza-academy-logo.png`}
+            alt="Mirza Academy logo"
+            width="455"
+            height="274"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <h3>Founder &amp; Educational Content Strategist</h3>
+            <p class="experience-meta">
+              Volunteer · Mirza Academy · 2022–Present
+            </p>
+          </div>
+        </div>
         <ul>
           <li>
             Founded an online learning initiative focused on technical and
@@ -114,6 +130,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             editing, publishing, and audience engagement.
           </li>
         </ul>
+        <div
+          class="mirza-academy-links"
+          role="group"
+          aria-label="Mirza Academy official social channels"
+        >
+          <SocialIcon
+            kind="instagram"
+            href="https://www.instagram.com/mirza.academy?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw=="
+            label="Instagram"
+          />
+          <SocialIcon
+            kind="youtube"
+            href="https://www.youtube.com/@mirza.academy-0"
+            label="YouTube"
+          />
+        </div>
       </article>
 
       <article class="experience-entry">
@@ -196,5 +228,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     margin-bottom: var(--space-2);
     color: var(--color-muted);
     font-weight: 600;
+  }
+
+  .mirza-academy-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .mirza-academy-logo {
+    width: 100%;
+  }
+
+  .mirza-academy-heading .experience-meta {
+    margin-bottom: 0;
+  }
+
+  .mirza-academy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 560px) {
+    .mirza-academy-heading {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mirza-academy-logo {
+      width: min(100%, 12rem);
+    }
   }
 </style>
