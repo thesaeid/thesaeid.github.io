@@ -10,15 +10,29 @@ const projects = [
     caseStudyLabel: "Case study & screenshots",
     website: "https://kurdishlangschool.com/",
     websiteLabel: "Visit live website",
+    image: {
+      src: `${import.meta.env.BASE_URL}projects/kls-homepage.png`,
+      alt: "Kurdish Language School homepage with fictional local demo course and article content",
+      width: 2880,
+      height: 4320,
+      evidenceLabel: "Local demo · fictional content",
+    },
   },
   {
-    title: "International Kurdish Studies",
+    title: "International Kurdish Studies Publications",
     type: "Publication website",
-    description: "Backend development for an online publication platform, including Django Unfold CMS customization.",
+    description: "Backend development and Django Unfold CMS customization for International Kurdish Studies Publications (IKSPub).",
     href: `${import.meta.env.BASE_URL}projects/international-kurdish-studies/`,
     caseStudyLabel: "Case study & screenshots",
     website: "https://ikspub.com/",
-    websiteLabel: "Current live site (Omid Publishing)",
+    websiteLabel: "Visit IKSPub",
+    image: {
+      src: `${import.meta.env.BASE_URL}projects/ikspub-homepage.png`,
+      alt: "IKSPub homepage screenshot with fictional local demo content",
+      width: 2880,
+      height: 5442,
+      evidenceLabel: "Local demo · fictional content",
+    },
   },
   {
     title: "Bottle-waste detection with YOLOv8",
@@ -26,6 +40,13 @@ const projects = [
     description: "YOLOv8 and PyTorch bottle-detection research; evaluation is described without unverified results or demo claims.",
     href: `${import.meta.env.BASE_URL}projects/yolov8-bottle-waste-detection/`,
     caseStudyLabel: "Thesis-based research case study",
+    image: {
+      src: `${import.meta.env.BASE_URL}projects/yolo-detection-examples.png`,
+      alt: "Thesis experiment frames showing YOLOv8 detections across the bottle, suspicious, and waste labels",
+      width: 756,
+      height: 758,
+      evidenceLabel: "Thesis figure · experiment evidence",
+    },
   },
 ];
 ---
@@ -46,6 +67,25 @@ const projects = [
   <section class="container project-list" aria-label="Selected projects">
     {projects.map((project) => (
       <article class="project">
+        {project.image && (
+          <a
+            class="project-media"
+            href={project.href}
+            aria-label={`View ${project.title} case study`}
+          >
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="project-evidence-label" aria-hidden="true">
+              {project.image.evidenceLabel}
+            </span>
+          </a>
+        )}
         <p class="eyebrow">{project.type}</p>
         <h2><a href={project.href}>{project.title}</a></h2>
         <p>{project.description}</p>
@@ -53,7 +93,7 @@ const projects = [
           <a class="project-link" href={project.href}>{project.caseStudyLabel}<span aria-hidden="true"> →</span></a>
           {project.website && (
             <a class="project-link" href={project.website} target="_blank" rel="noopener noreferrer">
-              {project.websiteLabel}<span aria-hidden="true"> ↗</span>
+              {project.websiteLabel}
             </a>
           )}
         </div>
@@ -78,6 +118,34 @@ const projects = [
     padding: var(--space-4);
     border-right: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4))
+      var(--space-3);
+    background: var(--color-border);
+  }
+
+  .project-media img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .project-evidence-label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    background: rgb(23 43 77 / 92%);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.4;
   }
 
   .project:first-child {
@@ -123,4 +191,5 @@ const projects = [
       border-left: 1px solid var(--color-border);
     }
   }
+
 </style>

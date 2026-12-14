@@ -1,5 +1,7 @@
 
 ---
+import SocialIcon from "./SocialIcon.astro";
+
 const navigation = [
   { label: "About", href: `${import.meta.env.BASE_URL}about/` },
   { label: "Projects", href: `${import.meta.env.BASE_URL}projects/` },
@@ -34,6 +36,27 @@ const isCurrent = (href: string) =>
         </a>
       ))}
     </nav>
+
+    <div class="header-social" role="group" aria-label="Social profiles">
+      <SocialIcon
+        kind="github"
+        href="https://github.com/thesaeid/"
+        label="GitHub"
+        iconOnly
+      />
+      <SocialIcon
+        kind="linkedin"
+        href="https://www.linkedin.com/in/heidarisaeid/"
+        label="LinkedIn"
+        iconOnly
+      />
+      <SocialIcon
+        kind="email"
+        href="mailto:saeiiid.heidari@gmail.com"
+        label="Email"
+        iconOnly
+      />
+    </div>
   </div>
 </header>
 
@@ -74,6 +97,13 @@ const isCurrent = (href: string) =>
     gap: 8px 22px;
   }
 
+  .header-social {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 2px;
+  }
+
   .nav-link {
     color: var(--color-muted);
     font-size: 0.88rem;
@@ -90,7 +120,7 @@ const isCurrent = (href: string) =>
     font-weight: 700;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .header-inner {
       min-height: auto;
       align-items: flex-start;
@@ -108,6 +138,10 @@ const isCurrent = (href: string) =>
     .nav-link {
       min-height: 44px;
       align-content: center;
+    }
+
+    .header-social {
+      margin-left: -10px;
     }
   }
 </style>

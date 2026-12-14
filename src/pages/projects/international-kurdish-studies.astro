@@ -3,33 +3,31 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="International Kurdish Studies | Saeid Heidari"
-  description="Backend case study for the International Kurdish Studies publication website."
+  title="International Kurdish Studies Publications | Saeid Heidari"
+  description="Backend case study for International Kurdish Studies Publications (IKSPub)."
 >
   <div class="container page-intro">
     <p class="eyebrow">Publication website · Backend development</p>
-    <h1>International Kurdish Studies</h1>
+    <h1>International Kurdish Studies Publications</h1>
     <p>
-      Backend and content-management work for an online publication website.
+      Backend and content-management work for International Kurdish Studies
+      Publications, also referred to as IKSPub.
     </p>
   </div>
 
   <article class="container prose-page">
-    <h2>Project purpose and current branding</h2>
+    <h2>Project overview</h2>
     <p>
-      My CV identifies this work as the International Kurdish Studies
-      Publication website. The linked deployment currently presents the name
-      نشر امید (Omid Publishing) and describes an independent publisher
-      focused on online book publishing and distribution. This is the same
-      project; its transition to International Kurdish Studies Publication
-      branding is planned, but the live deployment still uses Omid Publishing.
+      IKSPub is an online publication website. The available frontend presents
+      books and editorial notes; the screenshots below show that existing
+      interface populated with local demo fixtures.
     </p>
     <p>
       <strong>Role:</strong> Backend Developer ·
       <strong>Dates:</strong> September–November 2026
     </p>
 
-    <h2>Contribution and implementation</h2>
+    <h2>My contribution</h2>
     <ul>
       <li>
         Developed the publication website backend with Django, Django REST
@@ -39,24 +37,24 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <li>Managed deployment using Docker, Nginx, and GitHub.</li>
     </ul>
 
-    <h2>Evidence boundaries</h2>
     <p>
-      The available project material confirms the role, stack, CMS
-      customization, and deployment tools. It does not describe API endpoints,
-      the publication data model, editorial workflows, or operational
-      outcomes, so this case study does not make claims about those details.
+      <strong>Technologies:</strong> Django, Django REST Framework,
+      PostgreSQL, Django Unfold, Docker, Nginx, and GitHub.
+    </p>
+    <p>
+      Available project material does not describe API endpoints, the
+      publication data model, editorial workflows, or deployment topology.
+      This case study therefore does not claim details about those aspects or
+      unverified operational outcomes.
     </p>
 
-    <h2>Interface previews</h2>
+    <h2>Interface evidence</h2>
     <p class="notice">
-      The previews below show the existing International Kurdish Studies
-      frontend rendered against local demo fixtures. The book titles,
+      The previews below show the existing IKSPub frontend rendered against
+      local demo fixtures. The book titles,
       publication details, editorial notes, and associated content are
-      fictional and do not represent the live catalog. The current live
-      implementation is a publisher and book catalog rather than a
-      journal-article site, so these screenshots show its homepage, books, and
-      editorial notes as implemented. Select an image to open its full-size
-      version in a new tab.
+      fictional and do not represent production records. Select an image to
+      open its full-size version in a new tab.
     </p>
 
     <figure class="project-preview">
@@ -65,18 +63,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         href={`${import.meta.env.BASE_URL}projects/ikspub-homepage.png`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open full-size International Kurdish Studies homepage screenshot in a new tab"
+        aria-label="Open full-size IKSPub homepage screenshot in a new tab"
       >
         <img
           src={`${import.meta.env.BASE_URL}projects/ikspub-homepage.png`}
-          alt="International Kurdish Studies homepage with fictional publisher books and editorial notes"
+          alt="IKSPub homepage with fictional local demo books and editorial notes"
           width="2880"
           height="5442"
           loading="lazy"
           decoding="async"
         />
       </a>
-      <figcaption>Homepage with fictional publisher-book and editorial-note content.</figcaption>
+      <figcaption>IKSPub homepage rendered with fictional books and editorial notes.</figcaption>
     </figure>
 
     <figure class="project-preview">
@@ -85,18 +83,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         href={`${import.meta.env.BASE_URL}projects/ikspub-publications.png`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open full-size International Kurdish Studies books listing screenshot in a new tab"
+        aria-label="Open full-size IKSPub books listing screenshot in a new tab"
       >
         <img
           src={`${import.meta.env.BASE_URL}projects/ikspub-publications.png`}
-          alt="International Kurdish Studies book catalog with fictional publications"
+          alt="IKSPub books listing populated with fictional local demo entries"
           width="2880"
           height="2932"
           loading="lazy"
           decoding="async"
         />
       </a>
-      <figcaption>Books listing rendered with six fictional catalog entries.</figcaption>
+      <figcaption>Books listing rendered with six fictional local demo entries.</figcaption>
     </figure>
 
     <figure class="project-preview">
@@ -105,23 +103,23 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         href={`${import.meta.env.BASE_URL}projects/ikspub-note-detail.png`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open full-size International Kurdish Studies editorial note screenshot in a new tab"
+        aria-label="Open full-size IKSPub editorial-note screenshot in a new tab"
       >
         <img
           src={`${import.meta.env.BASE_URL}projects/ikspub-note-detail.png`}
-          alt="International Kurdish Studies editorial note detail page"
+          alt="IKSPub editorial-note detail page with fictional local demo content"
           width="2880"
           height="2000"
           loading="lazy"
           decoding="async"
         />
       </a>
-      <figcaption>Individual editorial-note detail page in the existing implementation.</figcaption>
+      <figcaption>Editorial-note detail view in the existing IKSPub frontend.</figcaption>
     </figure>
 
     <p>
       <a href="https://ikspub.com/" target="_blank" rel="noopener noreferrer">
-        Visit the International Kurdish Studies publication website
+        Visit IKSPub
       </a>
     </p>
 

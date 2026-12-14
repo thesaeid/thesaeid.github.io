@@ -1,37 +1,207 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SocialIcon from "../components/SocialIcon.astro";
 ---
 
 <BaseLayout
   title="Contact | Saeid Heidari"
-  description="Contact Saeid Heidari by email or find his professional profiles."
+  description="Contact Saeid Heidari about software engineering, research, or academic collaboration."
 >
   <div class="container page-intro">
     <p class="eyebrow">Contact</p>
-    <h1>Start a conversation.</h1>
+    <h1>Conversations that connect engineering and research.</h1>
     <p>
-      For software engineering opportunities, collaborations, or research
-      conversations, please get in touch by email.
+      For discussions about software engineering, applied AI, graduate study,
+      or collaboration, choose a contact method below.
     </p>
   </div>
 
-  <section class="container prose-page" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact information</h2>
-    <p><a class="contact-detail" href="mailto:saeiiid.heidari@gmail.com">saeiiid.heidari@gmail.com</a></p>
+  <div class="container contact-page">
+    <section class="contact-methods" aria-label="Contact methods">
+      <article class="contact-card">
+        <p class="eyebrow">Email</p>
+        <h2>Direct contact</h2>
+        <p>For a focused note about a professional or academic topic.</p>
+        <SocialIcon
+          className="contact-link"
+          kind="email"
+          href="mailto:saeiiid.heidari@gmail.com"
+          label="saeiiid.heidari@gmail.com"
+        />
+      </article>
 
-    <h2>Professional profiles</h2>
-    <p>
-      <a href="https://www.linkedin.com/in/heidarisaeid/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </p>
-    <p>
-      <a href="https://github.com/thesaeid/" target="_blank" rel="noopener noreferrer">GitHub — @thesaeid</a>
-    </p>
-  </section>
+      <article class="contact-card">
+        <p class="eyebrow">LinkedIn</p>
+        <h2>Professional profile</h2>
+        <p>Connect through my professional profile.</p>
+        <SocialIcon
+          className="contact-link"
+          kind="linkedin"
+          href="https://www.linkedin.com/in/heidarisaeid/"
+          label="View LinkedIn profile"
+        />
+      </article>
+
+      <article class="contact-card">
+        <p class="eyebrow">GitHub</p>
+        <h2>Code and projects</h2>
+        <p>Browse my public repositories and project work.</p>
+        <SocialIcon
+          className="contact-link"
+          kind="github"
+          href="https://github.com/thesaeid/"
+          label="View GitHub profile"
+        />
+      </article>
+    </section>
+
+    <section class="contact-interests" aria-labelledby="interests-heading">
+      <div>
+        <p class="eyebrow">Topics</p>
+        <h2 id="interests-heading">Areas related to my work</h2>
+      </div>
+      <ul class="topic-list">
+        <li>Backend engineering and software development</li>
+        <li>Applied AI and computer vision research</li>
+        <li>Graduate study and research collaborations</li>
+        <li>Relevant educational and open-source projects</li>
+      </ul>
+    </section>
+
+    <section class="contact-closing" aria-labelledby="closing-heading">
+      <div>
+        <p class="eyebrow">A useful first step</p>
+        <h2 id="closing-heading">Share a little context.</h2>
+        <p>A short email describing your topic is a helpful place to begin.</p>
+      </div>
+      <a class="contact-cta" href="mailto:saeiiid.heidari@gmail.com">
+        Write an email
+      </a>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .contact-detail {
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
+  .contact-page {
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .contact-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .contact-card h2 {
+    margin-bottom: var(--space-2);
+    font-size: 1.45rem;
+  }
+
+  .contact-card > p:not(.eyebrow) {
+    color: var(--color-muted);
+  }
+
+  .contact-card :global(.contact-link) {
+    margin-top: auto;
+    overflow-wrap: anywhere;
     font-weight: 700;
+  }
+
+  .contact-interests {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .contact-interests h2 {
+    max-width: 14ch;
+    margin-bottom: 0;
+  }
+
+  .topic-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .topic-list li {
+    padding-top: var(--space-1);
+    border-top: 2px solid var(--color-green);
+  }
+
+  .contact-closing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: #eaf0ec;
+  }
+
+  .contact-closing h2 {
+    margin-bottom: var(--space-1);
+    font-size: 1.7rem;
+  }
+
+  .contact-closing p:last-child {
+    margin-bottom: 0;
+    color: var(--color-muted);
+  }
+
+  .contact-cta {
+    display: inline-flex;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .contact-cta:hover {
+    background: var(--color-green);
+    color: #fff;
+  }
+
+  @media (max-width: 760px) {
+    .contact-methods {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-interests {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .topic-list {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-closing {
+      align-items: flex-start;
+      flex-direction: column;
+    }
   }
 </style>
