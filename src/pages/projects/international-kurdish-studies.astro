@@ -47,6 +47,48 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       outcomes, so this case study does not make claims about those details.
     </p>
 
+    <h2>Interface previews</h2>
+    <p class="notice">
+      The previews below show the existing International Kurdish Studies
+      frontend populated with clearly fictional local demo content. The live
+      implementation is a publisher and book catalog rather than a
+      journal-article site, so the screenshots show its homepage, books, and
+      editorial notes as implemented.
+    </p>
+
+    <figure class="project-preview">
+      <img
+        src={`${import.meta.env.BASE_URL}projects/ikspub-homepage.png`}
+        alt="International Kurdish Studies homepage with fictional publisher books and editorial notes"
+        width="2880"
+        height="5442"
+        loading="lazy"
+      />
+      <figcaption>Homepage with fictional publisher-book and editorial-note content.</figcaption>
+    </figure>
+
+    <figure class="project-preview">
+      <img
+        src={`${import.meta.env.BASE_URL}projects/ikspub-publications.png`}
+        alt="International Kurdish Studies book catalog with fictional publications"
+        width="2880"
+        height="2932"
+        loading="lazy"
+      />
+      <figcaption>Books listing rendered with six fictional catalog entries.</figcaption>
+    </figure>
+
+    <figure class="project-preview">
+      <img
+        src={`${import.meta.env.BASE_URL}projects/ikspub-note-detail.png`}
+        alt="International Kurdish Studies editorial note detail page"
+        width="2880"
+        height="2000"
+        loading="lazy"
+      />
+      <figcaption>Individual editorial-note detail page in the existing implementation.</figcaption>
+    </figure>
+
     <p>
       <a href="https://ikspub.com/" target="_blank" rel="noopener noreferrer">
         Visit the International Kurdish Studies publication website
