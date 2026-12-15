@@ -8,19 +8,15 @@ const navigation = [
   { label: "Experience", href: `${import.meta.env.BASE_URL}experience/` },
   { label: "Education", href: `${import.meta.env.BASE_URL}education/` },
   { label: "CV", href: `${import.meta.env.BASE_URL}cv/` },
+  { label: "Contact", href: `${import.meta.env.BASE_URL}contact/` },
 ];
 
 const pathname = Astro.url.pathname;
 const homeHref = import.meta.env.BASE_URL;
-const contactHref = `${homeHref}contact/`;
 const isCurrent = (href: string) =>
   href === homeHref
     ? pathname === homeHref
     : pathname === href || pathname.startsWith(href);
-const currentPage = [
-  ...navigation,
-  { label: "Contact", href: contactHref },
-].find((item) => isCurrent(item.href));
 ---
 
 <header class="site-header">
@@ -29,7 +25,7 @@ const currentPage = [
       Saeid Heidari<span>.</span>
     </a>
 
-    <nav class="desktop-navigation" aria-label="Main navigation">
+    <nav aria-label="Main navigation">
       {navigation.map((item) => (
         <a
           class="nav-link"
@@ -39,25 +35,6 @@ const currentPage = [
           {item.label}
         </a>
       ))}
-    </nav>
-
-    <nav class="mobile-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li>
-          <a href={homeHref}>Home</a>
-        </li>
-        {currentPage && (
-          <li>
-            {currentPage.href === contactHref ? (
-              <span aria-current="page">{currentPage.label}</span>
-            ) : (
-              <a href={currentPage.href} aria-current="page">
-                {currentPage.label}
-              </a>
-            )}
-          </li>
-        )}
-      </ol>
     </nav>
 
     <div class="header-social" role="group" aria-label="Social profiles">
@@ -71,6 +48,12 @@ const currentPage = [
         kind="linkedin"
         href="https://www.linkedin.com/in/heidarisaeid/"
         label="LinkedIn"
+        iconOnly
+      />
+      <SocialIcon
+        kind="email"
+        href="mailto:saeiiid.heidari@gmail.com"
+        label="Email"
         iconOnly
       />
     </div>
@@ -106,16 +89,12 @@ const currentPage = [
     color: var(--color-accent);
   }
 
-  .desktop-navigation {
+  nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 8px 22px;
-  }
-
-  .mobile-breadcrumb {
-    display: none;
   }
 
   .header-social {
@@ -150,46 +129,15 @@ const currentPage = [
       padding-block: 20px;
     }
 
-    .desktop-navigation {
-      display: none;
-    }
-
-    .mobile-breadcrumb {
-      display: block;
+    nav {
       width: 100%;
+      justify-content: flex-start;
+      gap: 8px 18px;
     }
 
-    .mobile-breadcrumb ol {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .mobile-breadcrumb li {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .mobile-breadcrumb li:not(:last-child)::after {
-      color: var(--color-muted);
-      content: "/";
-    }
-
-    .mobile-breadcrumb a,
-    .mobile-breadcrumb span {
-      color: var(--color-muted);
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .mobile-breadcrumb [aria-current="page"] {
-      color: var(--color-text);
+    .nav-link {
+      min-height: 44px;
+      align-content: center;
     }
 
     .header-social {
