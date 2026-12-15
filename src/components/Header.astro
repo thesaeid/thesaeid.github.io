@@ -1,7 +1,5 @@
 
 ---
-import SocialIcon from "./SocialIcon.astro";
-
 const navigation = [
   { label: "About", href: `${import.meta.env.BASE_URL}about/` },
   { label: "Projects", href: `${import.meta.env.BASE_URL}projects/` },
@@ -11,12 +9,46 @@ const navigation = [
   { label: "Contact", href: `${import.meta.env.BASE_URL}contact/` },
 ];
 
+const breadcrumbRoutes = [
+  ...navigation,
+  {
+    label: "Kurdish Language School",
+    href: `${import.meta.env.BASE_URL}projects/kurdish-language-school/`,
+    parentHref: `${import.meta.env.BASE_URL}projects/`,
+  },
+  {
+    label: "International Kurdish Studies",
+    href: `${import.meta.env.BASE_URL}projects/international-kurdish-studies/`,
+    parentHref: `${import.meta.env.BASE_URL}projects/`,
+  },
+  {
+    label: "YOLOv8",
+    href: `${import.meta.env.BASE_URL}projects/yolov8-bottle-waste-detection/`,
+    parentHref: `${import.meta.env.BASE_URL}projects/`,
+  },
+];
+
 const pathname = Astro.url.pathname;
 const homeHref = import.meta.env.BASE_URL;
+const normalizedPathname =
+  pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 const isCurrent = (href: string) =>
   href === homeHref
     ? pathname === homeHref
     : pathname === href || pathname.startsWith(href);
+const currentRoute = breadcrumbRoutes.find(
+  (route) => normalizedPathname === route.href.replace(/\/+$/, ""),
+);
+const parentRoute = currentRoute?.parentHref
+  ? breadcrumbRoutes.find((route) => route.href === currentRoute.parentHref)
+  : undefined;
+const breadcrumbItems = currentRoute
+  ? [
+      { label: "Home", href: homeHref },
+      ...(parentRoute ? [parentRoute] : []),
+      currentRoute,
+    ]
+  : [];
 ---
 
 <header class="site-header">
@@ -25,7 +57,7 @@ const isCurrent = (href: string) =>
       Saeid Heidari<span>.</span>
     </a>
 
-    <nav aria-label="Main navigation">
+    <nav class="desktop-navigation" aria-label="Main navigation">
       {navigation.map((item) => (
         <a
           class="nav-link"
@@ -37,26 +69,25 @@ const isCurrent = (href: string) =>
       ))}
     </nav>
 
-    <div class="header-social" role="group" aria-label="Social profiles">
-      <SocialIcon
-        kind="github"
-        href="https://github.com/thesaeid/"
-        label="GitHub"
-        iconOnly
-      />
-      <SocialIcon
-        kind="linkedin"
-        href="https://www.linkedin.com/in/heidarisaeid/"
-        label="LinkedIn"
-        iconOnly
-      />
-      <SocialIcon
-        kind="email"
-        href="mailto:saeiiid.heidari@gmail.com"
-        label="Email"
-        iconOnly
-      />
-    </div>
+    {breadcrumbItems.length > 0 && (
+      <nav class="mobile-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbItems.map((item, index) => {
+            const isLast = index === breadcrumbItems.length - 1;
+
+            return (
+              <li>
+                {isLast ? (
+                  <span aria-current="page">{item.label}</span>
+                ) : (
+                  <a href={item.href}>{item.label}</a>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    )}
   </div>
 </header>
 
@@ -89,7 +120,7 @@ const isCurrent = (href: string) =>
     color: var(--color-accent);
   }
 
-  nav {
+  .desktop-navigation {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -97,11 +128,8 @@ const isCurrent = (href: string) =>
     gap: 8px 22px;
   }
 
-  .header-social {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 2px;
+  .mobile-breadcrumb {
+    display: none;
   }
 
   .nav-link {
@@ -129,19 +157,52 @@ const isCurrent = (href: string) =>
       padding-block: 20px;
     }
 
-    nav {
+    .desktop-navigation {
+      display: none;
+    }
+
+    .mobile-breadcrumb {
+      display: block;
       width: 100%;
-      justify-content: flex-start;
-      gap: 8px 18px;
     }
 
-    .nav-link {
-      min-height: 44px;
-      align-content: center;
+    .mobile-breadcrumb ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 0.55rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .header-social {
-      margin-left: -10px;
+    .mobile-breadcrumb li {
+      min-width: 0;
+      color: var(--color-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .mobile-breadcrumb li:not(:last-child)::after {
+      margin-left: 0.55rem;
+      color: var(--color-muted);
+      content: "/";
+    }
+
+    .mobile-breadcrumb a {
+      color: var(--color-muted);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .mobile-breadcrumb a:hover {
+      color: var(--color-primary);
+    }
+
+    .mobile-breadcrumb [aria-current="page"] {
+      color: var(--color-text);
+      font-weight: 700;
     }
   }
 </style>
