@@ -53,46 +53,48 @@ const breadcrumbItems = currentRoute
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href={homeHref} aria-label="Saeid Heidari home">
-      Saeid Heidari<span>.</span>
-    </a>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="primary-navigation"
-      data-menu-toggle
-    >
-      <span class="menu-toggle-icon" aria-hidden="true"></span>
-    </button>
-
-    <nav
-      class="primary-navigation"
-      id="primary-navigation"
-      aria-label="Main navigation"
-    >
-      <a
-        class="nav-link mobile-home-link"
-        href={homeHref}
-        aria-current={pathname === homeHref ? "page" : undefined}
-      >
-        Home
+    <div class="header-main">
+      <a class="wordmark" href={homeHref} aria-label="Saeid Heidari home">
+        Saeid Heidari<span>.</span>
       </a>
-      {navigation.map((item) => (
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        data-menu-toggle
+      >
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <nav
+        class="primary-navigation"
+        id="primary-navigation"
+        aria-label="Main navigation"
+      >
         <a
-          class="nav-link"
-          href={item.href}
-          aria-current={isCurrent(item.href) ? "page" : undefined}
+          class="nav-link mobile-home-link"
+          href={homeHref}
+          aria-current={pathname === homeHref ? "page" : undefined}
         >
-          {item.label}
+          Home
         </a>
-      ))}
-    </nav>
+        {navigation.map((item) => (
+          <a
+            class="nav-link"
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
 
     {breadcrumbItems.length > 0 && (
-      <nav class="mobile-breadcrumb" aria-label="Breadcrumb">
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
         <ol>
           {breadcrumbItems.map((item, index) => {
             const isLast = index === breadcrumbItems.length - 1;
@@ -171,7 +173,7 @@ const breadcrumbItems = currentRoute
     background: var(--color-background);
   }
 
-  .header-inner {
+  .header-main {
     display: flex;
     min-height: 84px;
     align-items: center;
@@ -208,8 +210,49 @@ const breadcrumbItems = currentRoute
     display: none;
   }
 
-  .mobile-breadcrumb {
-    display: none;
+  .page-breadcrumb {
+    display: block;
+    width: 100%;
+    padding-block: 4px 12px;
+  }
+
+  .page-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page-breadcrumb li {
+    min-width: 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .page-breadcrumb li:not(:last-child)::after {
+    margin-left: 0.55rem;
+    color: var(--color-muted);
+    content: "/";
+  }
+
+  .page-breadcrumb a {
+    color: var(--color-muted);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .page-breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .page-breadcrumb [aria-current="page"] {
+    color: var(--color-text);
+    font-weight: 700;
   }
 
   .nav-link {
@@ -229,7 +272,7 @@ const breadcrumbItems = currentRoute
   }
 
   @media (max-width: 900px) {
-    .header-inner {
+    .header-main {
       min-height: auto;
       align-items: center;
       flex-direction: row;
@@ -313,52 +356,8 @@ const breadcrumbItems = currentRoute
       background: rgb(67 134 108 / 8%);
     }
 
-    .mobile-breadcrumb {
-      display: block;
-      width: 100%;
-    }
-
-    .site-header[data-menu-open="true"] .mobile-breadcrumb {
+    .site-header[data-menu-open="true"] .page-breadcrumb {
       display: none;
-    }
-
-    .mobile-breadcrumb ol {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.45rem 0.55rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .mobile-breadcrumb li {
-      min-width: 0;
-      color: var(--color-muted);
-      font-size: 0.88rem;
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-    }
-
-    .mobile-breadcrumb li:not(:last-child)::after {
-      margin-left: 0.55rem;
-      color: var(--color-muted);
-      content: "/";
-    }
-
-    .mobile-breadcrumb a {
-      color: var(--color-muted);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .mobile-breadcrumb a:hover {
-      color: var(--color-primary);
-    }
-
-    .mobile-breadcrumb [aria-current="page"] {
-      color: var(--color-text);
-      font-weight: 700;
     }
   }
 </style>
