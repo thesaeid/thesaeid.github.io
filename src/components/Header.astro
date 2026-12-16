@@ -57,7 +57,29 @@ const breadcrumbItems = currentRoute
       Saeid Heidari<span>.</span>
     </a>
 
-    <nav class="desktop-navigation" aria-label="Main navigation">
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      data-menu-toggle
+    >
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav
+      class="primary-navigation"
+      id="primary-navigation"
+      aria-label="Main navigation"
+    >
+      <a
+        class="nav-link mobile-home-link"
+        href={homeHref}
+        aria-current={pathname === homeHref ? "page" : undefined}
+      >
+        Home
+      </a>
       {navigation.map((item) => (
         <a
           class="nav-link"
@@ -91,6 +113,56 @@ const breadcrumbItems = currentRoute
   </div>
 </header>
 
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const primaryNavigation = document.querySelector<HTMLElement>(
+    "#primary-navigation",
+  );
+  const siteHeader = menuToggle?.closest<HTMLElement>(".site-header");
+
+  if (menuToggle && primaryNavigation && siteHeader) {
+    const setMenuOpen = (isOpen: boolean) => {
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu",
+      );
+      siteHeader.dataset.menuOpen = String(isOpen);
+    };
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    primaryNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        menuToggle.getAttribute("aria-expanded") === "true" &&
+        event.target instanceof Node &&
+        !menuToggle.contains(event.target) &&
+        !primaryNavigation.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        menuToggle.getAttribute("aria-expanded") === "true"
+      ) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+  }
+</script>
+
 <style>
   .site-header {
     position: relative;
@@ -120,12 +192,20 @@ const breadcrumbItems = currentRoute
     color: var(--color-accent);
   }
 
-  .desktop-navigation {
+  .primary-navigation {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 8px 22px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .mobile-home-link {
+    display: none;
   }
 
   .mobile-breadcrumb {
@@ -151,19 +231,95 @@ const breadcrumbItems = currentRoute
   @media (max-width: 900px) {
     .header-inner {
       min-height: auto;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 14px;
-      padding-block: 20px;
+      align-items: center;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding-block: 14px;
     }
 
-    .desktop-navigation {
+    .menu-toggle {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      padding: 0;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: var(--color-background);
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .menu-toggle-icon,
+    .menu-toggle-icon::before,
+    .menu-toggle-icon::after {
+      position: relative;
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .menu-toggle-icon::before,
+    .menu-toggle-icon::after {
+      position: absolute;
+      left: 0;
+      content: "";
+    }
+
+    .menu-toggle-icon::before {
+      top: -6px;
+    }
+
+    .menu-toggle-icon::after {
+      top: 6px;
+    }
+
+    .primary-navigation {
       display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .site-header[data-menu-open="true"] .primary-navigation {
+      display: flex;
+    }
+
+    .mobile-home-link {
+      display: flex;
+    }
+
+    .nav-link {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding-inline: 12px;
+    }
+
+    .nav-link[aria-current="page"] {
+      background: rgb(67 134 108 / 8%);
     }
 
     .mobile-breadcrumb {
       display: block;
       width: 100%;
+    }
+
+    .site-header[data-menu-open="true"] .mobile-breadcrumb {
+      display: none;
     }
 
     .mobile-breadcrumb ol {
